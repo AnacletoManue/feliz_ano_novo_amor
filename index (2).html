@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para a minha Princesa ❤</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#2a0a22;--rosa:#ff5c8a;--claro:#ffe3ea;--ouro:#f2c46d}
+*{box-sizing:border-box;margin:0}
+body{background:radial-gradient(circle at 50% 30%,#541243,var(--noite) 70%) fixed;color:var(--claro);font:1.1rem/1.8 Lora,Georgia,serif;text-align:center;min-height:100vh;overflow-x:hidden}
+h1,h2,#texto{font-family:'Great Vibes',cursive;font-weight:400;line-height:1.3}
+#intro{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px;padding:20px}
+svg{width:min(75vw,340px);overflow:visible;filter:drop-shadow(0 0 14px var(--rosa))}
+path{fill:var(--rosa);fill-opacity:0;stroke:var(--rosa);stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;animation:desenhar 7s ease forwards,encher 2s 7s forwards,bater 1.2s 9s infinite;transform-origin:center;transform-box:fill-box}
+@keyframes desenhar{to{stroke-dashoffset:0}}
+@keyframes encher{to{fill-opacity:.9}}
+@keyframes bater{15%,45%{transform:scale(1.07)}30%,60%{transform:scale(1)}}
+#texto{font-size:clamp(2.2rem,9vw,4rem);min-height:3.9em;max-width:14em}
+button{background:none;border:1px solid var(--ouro);color:var(--ouro);border-radius:30px;padding:8px 22px;font:inherit;font-size:.95rem;cursor:pointer}
+#pagina{display:none;max-width:620px;margin:auto;padding:60px 24px;animation:surgir 2s}
+@keyframes surgir{from{opacity:0}}
+h1{font-size:clamp(3rem,13vw,5rem);color:var(--ouro)}
+h2{font-size:2.5rem;color:var(--rosa);margin:56px 0 8px}
+img{width:100%;max-width:360px;border-radius:180px 180px 16px 16px;border:3px solid var(--ouro);margin:32px auto;display:block}
+ul{list-style:none;padding:0}
+li{margin:14px 0}
+li::before{content:"❤ ";color:var(--rosa)}
+.coracao{position:fixed;bottom:-30px;color:var(--rosa);opacity:.5;pointer-events:none;animation:subir 8s linear forwards}
+@keyframes subir{to{transform:translateY(-110vh) rotate(40deg)}}
+@media (prefers-reduced-motion:reduce){path{animation:none;stroke-dashoffset:0;fill-opacity:.9}.coracao{display:none}}
+</style>
+</head>
+<body>
+
+<section id="intro">
+  <svg viewBox="0 0 200 180" aria-label="Coração">
+    <path pathLength="1" d="M100 170C40 125 8 92 8 55C8 27 30 8 55 8C76 8 92 20 100 38C108 20 124 8 145 8C170 8 192 27 192 55C192 92 160 125 100 170Z"/>
+  </svg>
+  <p id="texto" aria-live="polite"></p>
+  <button id="saltar">Abrir a surpresa</button>
+</section>
+
+<main id="pagina">
+  <h1 id="titulo"></h1>
+  <p>O final do ano foi muito difícil para ti, eu sei, meu amor, mas o teu amor está aqui para te apoiar, para estar contigo. Te amo demais.</p>
+  <img src="foto.jpg" alt="Nós" onerror="this.remove()">
+
+  <h2>O que amo em ti</h2>
+  <ul>
+    <li>A tua maneira única de ser, que me faz apaixonar por ti até nas pequenas coisas.</li>
+    <li>O teu carinho, que me faz sentir amado e especial, mesmo depois de eu te estressar tanto.</li>
+    <li>A forma como consegues fazer falta mesmo quando acabámos de nos despedir.</li>
+    <li>O teu olhar, que tantas vezes diz aquilo que as palavras não conseguem explicar.</li>
+    <li>A tua voz, que se tornou uma das minhas melodias favoritas.</li>
+    <li>A tua personalidade, com cada detalhe que te torna diferente de todas as outras pessoas.</li>
+    <li>Os nossos momentos, desde as conversas mais sérias(Discussoes) até às brincadeiras mais simples(De se ofender kkkk).</li>
+    <li>O facto de seres a pessoa com quem quero partilhar as minhas conquistas, dificuldades e sonhos.</li>
+    <li>Simplesmente, amo-te por seres tu, Claudina. Não precisas de ser perfeita para seres extraordinária aos meus olhos.</li>
+</ul>
+
+  <h2>Para ti, princesa</h2>
+  <p>Se o amor fosse código, tu serias o meu ciclo infinito: começa em ti e não tem condição de paragem.</p>
+
+  <h2>O meu desejo</h2>
+  <p>Que o novo ano te traga saúde, paz e alegria. E que eu esteja ao teu lado em cada dia dele.</p>
+  <h2>Amo-te ❤</h2>
+  <p><em>Com todo o meu carinho, Celmiro o teu Fã número 0</em></p>
+</main>
+
+<script>
+// ===== PERSONALIZA AQUI =====
+const NOME = "Claudina";
+const FRASE = "Amo-te, minha Princesa Claudina. Feliz ano novo.";
+const DURACAO = 50000; // duração da abertura (ms)
+// ============================
+
+const $ = id => document.getElementById(id);
+$("titulo").textContent = "Feliz ano novo, minha Princesa";
+
+let i = 0;
+function escrever(){
+  if (i < FRASE.length) {
+    $("texto").textContent += FRASE[i++];
+    setTimeout(escrever, 450);
+  }
+}
+setTimeout(escrever, 6000);
+
+let aberto = false;
+function abrir(){
+  if (aberto) return;
+  aberto = true;
+  $("intro").style.display = "none";
+  $("pagina").style.display = "block";
+  scrollTo(0, 0);
+  setInterval(() => {
+    const c = document.createElement("span");
+    c.className = "coracao";
+    c.textContent = "❤";
+    c.style.left = Math.random() * 95 + "vw";
+    c.style.fontSize = 12 + Math.random() * 22 + "px";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 8000);
+  }, 600);
+}
+setTimeout(abrir, DURACAO);
+$("saltar").onclick = abrir;
+</script>
+</body>
+</html>
