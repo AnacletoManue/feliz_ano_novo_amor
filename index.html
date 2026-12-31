@@ -186,5 +186,22 @@ const ver = new IntersectionObserver(es => es.forEach(e => {
 }), { threshold: 1 });
 document.querySelectorAll("#pagina li, #pagina h2").forEach(el => { el.classList.add("oculto"); ver.observe(el); });
 </script>
+<style>
+li{background:rgba(255,255,255,.07);border:1px solid rgba(242,196,109,.35);border-radius:18px;padding:16px 20px}
+h1{text-shadow:0 0 24px rgba(242,196,109,.6)}
+#pagina img{box-shadow:0 0 40px rgba(255,92,138,.55)}
+.estrela{position:fixed;width:3px;height:3px;border-radius:50%;background:#ffe3ea;pointer-events:none;animation:piscar 3s infinite alternate}
+@keyframes piscar{from{opacity:.1}to{opacity:.9;box-shadow:0 0 8px #f2c46d}}
+@media (prefers-reduced-motion:reduce){.estrela{animation:none;opacity:.5}}
+</style>
+<script>
+// Céu estrelado
+for (let n = 0; n < 60; n++) {
+  const e = document.createElement("span");
+  e.className = "estrela";
+  e.style.cssText = `left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-delay:${Math.random()*3}s`;
+  document.body.appendChild(e);
+}
+</script>
 </body>
 </html>
