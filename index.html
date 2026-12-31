@@ -109,6 +109,7 @@ function abrir(){
   }, 600);
 }
 $("sim").onclick = () => {
+  $("cancao").play().catch(() => {});
   $("porta").remove();
   $("nao").remove();
   $("intro").style.display = "flex";
@@ -128,10 +129,12 @@ $("nao").onpointerenter = $("nao").onpointerdown = $("nao").onclick = fugir;
 $("saltar").onclick = abrir;
 </script>
 <canvas id="ceu" style="display:none;position:fixed;inset:0;width:100%;height:100%;background:#12030f;z-index:5"></canvas>
+<audio id="cancao" src="cancao.mp3" loop></audio>
 <audio id="musica" src="musica.mp3"></audio>
 <script>
 // Fogo de artifício que escreve o nome dela
 $("final").onclick = () => {
+  $("cancao").pause();
   $("musica").play().catch(() => {});
   const c = $("ceu"), x = c.getContext("2d");
   c.style.display = "block";
