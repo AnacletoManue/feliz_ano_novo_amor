@@ -33,7 +33,15 @@ li::before{content:"❤ ";color:var(--rosa)}
 </head>
 <body>
 
-<section id="intro">
+<section id="porta" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:20px">
+  <p style="font-size:4rem">💌</p>
+  <h2 style="margin:0">Tenho uma coisa que só a Claudina pode ver</h2>
+  <p>És tu?</p>
+  <button id="sim">Sim, sou eu</button>
+  <button id="nao">Não</button>
+</section>
+
+<section id="intro" style="display:none">
   <svg viewBox="0 0 200 180" aria-label="Coração">
     <path pathLength="1" d="M100 170C40 125 8 92 8 55C8 27 30 8 55 8C76 8 92 20 100 38C108 20 124 8 145 8C170 8 192 27 192 55C192 92 160 125 100 170Z"/>
   </svg>
@@ -48,14 +56,10 @@ li::before{content:"❤ ";color:var(--rosa)}
 
   <h2>O que amo em ti</h2>
   <ul>
-    <li>A tua maneira única de ser, que me faz apaixonar por ti até nas pequenas coisas.</li>
     <li>O teu carinho, que me faz sentir amado e especial, mesmo depois de eu te estressar tanto.</li>
     <li>A forma como consegues fazer falta mesmo quando acabámos de nos despedir.</li>
-    <li>O teu olhar, que tantas vezes diz aquilo que as palavras não conseguem explicar.</li>
     <li>A tua voz, que se tornou uma das minhas melodias favoritas.</li>
-    <li>A tua personalidade, com cada detalhe que te torna diferente de todas as outras pessoas.</li>
-    <li>Os nossos momentos, desde as conversas mais sérias(Discussoes) até às brincadeiras mais simples(De se ofender kkkk).</li>
-    <li>O facto de seres a pessoa com quem quero partilhar as minhas conquistas, dificuldades e sonhos.</li>
+    <li>Os nossos momentos, desde as conversas mais sérias (discussões) até às brincadeiras mais simples (de se ofender kkkk).</li>
     <li>Simplesmente, amo-te por seres tu, Claudina. Não precisas de ser perfeita para seres extraordinária aos meus olhos.</li>
   </ul>
 
@@ -86,7 +90,6 @@ function escrever(){
     setTimeout(escrever, 450);
   }
 }
-setTimeout(escrever, 6000);
 
 let aberto = false;
 function abrir(){
@@ -105,7 +108,23 @@ function abrir(){
     setTimeout(() => c.remove(), 8000);
   }, 600);
 }
-setTimeout(abrir, DURACAO);
+$("sim").onclick = () => {
+  $("porta").remove();
+  $("nao").remove();
+  $("intro").style.display = "flex";
+  setTimeout(escrever, 6000);
+  setTimeout(abrir, DURACAO);
+};
+// o botão "Não" foge
+const fugir = e => {
+  e.preventDefault();
+  const b = $("nao");
+  document.body.appendChild(b);
+  b.style.position = "fixed";
+  b.style.left = Math.random() * (innerWidth - 100) + "px";
+  b.style.top = Math.random() * (innerHeight - 60) + "px";
+};
+$("nao").onpointerenter = $("nao").onpointerdown = $("nao").onclick = fugir;
 $("saltar").onclick = abrir;
 </script>
 <canvas id="ceu" style="display:none;position:fixed;inset:0;width:100%;height:100%;background:#12030f;z-index:5"></canvas>
@@ -155,6 +174,14 @@ $("final").onclick = () => {
   animar();
   c.onclick = () => { cancelAnimationFrame(id); c.style.display = "none"; };
 };
+</script>
+<style>li,h2{transition:opacity 1.2s,transform 1.2s}.oculto{opacity:0;transform:translateY(30px)}</style>
+<script>
+// As frases aparecem à medida que ela desce
+const ver = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) { e.target.classList.remove("oculto"); ver.unobserve(e.target); }
+}), { threshold: 1 });
+document.querySelectorAll("#pagina li, #pagina h2").forEach(el => { el.classList.add("oculto"); ver.observe(el); });
 </script>
 </body>
 </html>
