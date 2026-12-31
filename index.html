@@ -110,8 +110,8 @@ function abrir(){
 }
 $("sim").onclick = () => {
   $("cancao").play().catch(() => {});
-  $("porta").remove();
   $("nao").remove();
+  $("porta").remove();
   $("intro").style.display = "flex";
   setTimeout(escrever, 6000);
   setTimeout(abrir, DURACAO);
